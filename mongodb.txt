@@ -1,0 +1,25 @@
+use Library_DB
+
+db.createCollection("books")
+
+db.books.insertMany([
+  {title:"ABC",author:"abc",genre:"fiction",published_year:2010,available_copies:0},
+  {title:"XYZ",author:"xyz",genre:"non-fiction",published_year:2012,available_copies:2},
+  {title:"PQR",author:"pqr",genre:"fiction",published_year:2016,available_copies:2},
+  {title:"MNO",author:"mno",genre:"fiction",published_year:2018,available_copies:4},
+  {title:"EFG",author:"efg",genre:"non-fiction",published_year:2020,available_copies:8},
+  ])
+
+db.books.find()
+
+db.books.find({published_year:{$gt:2015}})
+
+db.books.find({author:"abc"})
+
+db.books.updateMany({available_copies:2},{$inc:{available_copies:1}})
+
+db.books.updateMany({available_copies:{$gt:0}},{$inc:{available_copies:-1}})
+
+db.books.deleteOne({_id:"6a1d09fd222a3be0998ce5af"})
+
+bd.books.deleteMany({available_copies:0})
